@@ -1,5 +1,44 @@
 #!/usr/bin/env bash
 
+red="$(printf '\033[31m')"  
+green="$(printf '\033[32m')" 
+white="$(printf '\033[37m')"
+
+reset_color() {
+	tput sgr0   
+	tput op     
+	return
+}
+
+exit_on_signal_SIGINT() {
+	{ printf "\n\n%s\n\n" "${red}[${white}!${red}]${red} Program Interrupted." 2>&1; reset_color; }
+	exit 0
+}
+
+exit_on_signal_SIGTERM() {
+	{ printf "\n\n%s\n\n" "${red}[${white}!${red}]${red} Program Terminated." 2>&1; reset_color; }
+	exit 0
+}
+
+trap exit_on_signal_SIGINT SIGINT
+trap exit_on_signal_SIGTERM SIGTERM
+
+ziplip_verify()
+{
+    if ! command -v ziplip >/dev/null 2>&1; then
+        echo -e "${white} [${red}!${white}] ${red}Failed to install Ziplip. Please install Python manually first, then run : ${green}pip install ziplip${white}"
+        exit 1
+    fi
+}
+
+root_user()
+{
+    if [ $(id -u) -ne 0 ]; then
+	    echo -e "${white} [${red}+${white}] ${red}This script must be ran as root"
+	    exit 1
+    fi 
+}
+
 main_option()
 {
     echo -e "${white} [${green}01${white}] ${green}Automatic attack using default passwords"
@@ -19,6 +58,7 @@ main_banner()
 
 installation() {
 	if ! command -v python3 >/dev/null 2>&1 || ! command -v zip >/dev/null 2>&1 || ! command -v ziplip >/dev/null 2>&1; then 
+        root_user
         if command -v apt >/dev/null 2>&1; then
             sudo apt install python3 python3-pip zip -y || return 1
         elif command -v apt-get >/dev/null 2>&1; then
