@@ -3,6 +3,29 @@
 # MIT License
 # Copyright (c) 2024 GH05T HUNTER5 
 
+red="$(printf '\033[31m')"  
+green="$(printf '\033[32m')" 
+white="$(printf '\033[37m')"
+
+reset_color() {
+	tput sgr0   
+	tput op     
+	return
+}
+
+exit_on_signal_SIGINT() {
+	{ printf "\n\n%s\n\n" "${red}[${white}!${red}]${red} Program Interrupted." 2>&1; reset_color; }
+	exit 0
+}
+
+exit_on_signal_SIGTERM() {
+	{ printf "\n\n%s\n\n" "${red}[${white}!${red}]${red} Program Terminated." 2>&1; reset_color; }
+	exit 0
+}
+
+trap exit_on_signal_SIGINT SIGINT
+trap exit_on_signal_SIGTERM SIGTERM
+
 ziplip_verify()
 {
     if ! command -v ziplip >/dev/null 2>&1; then
