@@ -35,6 +35,14 @@ ziplip_verify()
     echo -e "${white} [${green}+${white}] ${green}Installation completed successfully!${white}"
 }
 
+root_user()
+{
+    if [ $(id -u) -ne 0 ]; then
+	    echo -e "${white} [${red}+${white}] ${red}This script must be ran as root"
+	    exit 1
+    fi 
+}
+
 termux()
 {
     if ! command -v python >/dev/null 2>&1; then
@@ -90,9 +98,28 @@ kali()
             echo 'export PATH="$PATH:/usr/local/bin"' >> ~/.bashrc
             source ~/.bashrc
         fi 
-    fi   
-    mkdir -p /usr/local/ziplips/history
-    mkdir -p /usr/local/ziplips/passwords
+    fi  
+    if [[ ! -d .passwords ]]; then 
+        echo -e "${white} [${red}!${white}] ${red}Password directory not found."
+        return 1
+    else 
+        mkdir -p "/usr/local/ziplips/passwords"
+        mkdir -p "/usr/local/ziplips/history"
+        cp -r .passwords/. "/usr/local/ziplips/passwords/" || return 1
+    fi 
+    if [[ ! -f asset/kali/ziplips ]]; then 
+        echo -e "${white} [${red}!${white}] ${red}Ziplips executable not found."
+        return 1
+    else 
+        cp asset/kali/ziplips "/usr/local/bin/ziplips" || return 1
+        chmod +x "/usr/local/bin/ziplips" || return 1
+        if [[ -x "/usr/local/bin/ziplips" ]]; then 
+            echo -e "${white} [${green}+${white}] ${green}Linux installation completed successfully!"
+        else 
+            echo -e "${white}[${red}!${white}] ${red}Installation verification failed."
+            return 1
+        fi 
+    fi  
 }
 
 system()
@@ -101,6 +128,7 @@ system()
     if [[ -n "$PREFIX" && "$PREFIX" == *com.termux* ]]; then
         termux
     else
+        root_user
         kali
     fi 
     ziplip_verify
