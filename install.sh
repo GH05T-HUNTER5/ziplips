@@ -30,7 +30,7 @@ ziplip_verify()
 {
     if ! command -v ziplip >/dev/null 2>&1; then
         echo -e "${white} [${red}!${white}] ${red}Failed to install Ziplip. Please install Python manually first, then run : ${green}pip install ziplip${white}"
-        exit
+        exit 1
     fi
     echo -e "${white} [${green}+${white}] ${green}Installation completed successfully!${white}"
 }
@@ -57,7 +57,7 @@ termux()
     fi 
     if [[ ! -d .passwords ]]; then 
         echo -e "${white} [${red}!${white}] ${red}Password directory not found."
-        return 1
+        exit 1
     else 
         mkdir -p "$PREFIX/ziplips/passwords"
         mkdir -p "$PREFIX/ziplips/history"
@@ -65,7 +65,7 @@ termux()
     fi 
     if [[ ! -f asset/termux/ziplips ]]; then 
         echo -e "${white} [${red}!${white}] ${red}Ziplips executable not found."
-        return 1
+        exit 1
     else 
         cp asset/termux/ziplips "$PREFIX/bin/ziplips" || return 1
         chmod +x "$PREFIX/bin/ziplips" || return 1
@@ -73,7 +73,7 @@ termux()
             echo -e "${white} [${green}+${white}] ${green}Termux installation completed successfully!"
         else 
             echo -e "${white}[${red}!${white}] ${red}Installation verification failed."
-            return 1
+            exit 1
         fi 
     fi 
 }
@@ -101,7 +101,7 @@ kali()
     fi  
     if [[ ! -d .passwords ]]; then 
         echo -e "${white} [${red}!${white}] ${red}Password directory not found."
-        return 1
+        exit 1
     else 
         mkdir -p "/usr/local/ziplips/passwords"
         mkdir -p "/usr/local/ziplips/history"
@@ -109,7 +109,7 @@ kali()
     fi 
     if [[ ! -f asset/kali/ziplips ]]; then 
         echo -e "${white} [${red}!${white}] ${red}Ziplips executable not found."
-        return 1
+        exit 1
     else 
         cp asset/kali/ziplips "/usr/local/bin/ziplips" || return 1
         chmod +x "/usr/local/bin/ziplips" || return 1
@@ -117,7 +117,7 @@ kali()
             echo -e "${white} [${green}+${white}] ${green}Linux installation completed successfully!"
         else 
             echo -e "${white}[${red}!${white}] ${red}Installation verification failed."
-            return 1
+            exit 1
         fi 
     fi  
 }
