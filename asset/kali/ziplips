@@ -1,1 +1,48 @@
+#!/usr/bin/env bash
 
+main_option()
+{
+    echo -e "${white} [${green}01${white}] ${green}Automatic attack using default passwords"
+    echo -e "${white} [${green}02${white}] ${green}Custom password attack"
+    echo -e "${white} [${green}03${white}] ${green}Extract ZIP file"
+    echo -e "${white} [${green}04${white}] ${green}View recovered ZIP passwords"
+    echo -e "${white} [${green}05${white}] ${green}Delete recovered ZIP passwords"
+    echo -e "${white} [${green}06${white}] ${green}Uninstall Ziplips"
+    echo -e "${white} [${green}07${white}] ${green}Usage instructions"
+    echo -e "${white} [${green}00${white}] ${green}Exit"
+}
+
+main_banner()
+{
+    echo -e "dfdf"
+}
+
+installation() {
+	if ! command -v python3 >/dev/null 2>&1 || ! command -v zip >/dev/null 2>&1 || ! command -v ziplip >/dev/null 2>&1; then 
+        if command -v apt >/dev/null 2>&1; then
+            sudo apt install python3 python3-pip zip -y || return 1
+        elif command -v apt-get >/dev/null 2>&1; then
+            sudo apt-get install python3 python3-pip zip -y || return 1
+        elif command -v pacman >/dev/null 2>&1; then
+            sudo pacman -S python python-pip zip --noconfirm || return 1
+        elif command -v dnf >/dev/null 2>&1; then
+            sudo dnf install python3 python3-pip -y || return 1
+        elif command -v yum >/dev/null 2>&1; then
+            sudo yum install python3 python3-pip -y || return 1
+        fi 
+        if ! command -v ziplip >/dev/null 2>&1; then
+            pip install ziplip --break-system-packages
+            pip install click --break-system-packages
+            echo 'export PATH="$PATH:/usr/local/bin"' >> ~/.bashrc
+            source ~/.bashrc
+        fi 
+    fi   
+}
+
+main()
+{
+    main_banner
+    main_option
+}
+
+main
