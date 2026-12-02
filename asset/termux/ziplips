@@ -48,8 +48,6 @@ termux()
         pip install ziplip --break-system-packages
         pip install click --break-system-packages
     fi 
-    echo -e "${white}[${green}+${white}] ${green}Dependency check completed."
-    sleep 2
 }
 
 
