@@ -30,6 +30,7 @@ ziplip_verify()
         exit 1
     fi
 }
+ziplip_verify
 
 root_user()
 {
