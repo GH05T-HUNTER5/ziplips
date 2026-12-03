@@ -84,6 +84,35 @@ main()
 {
     main_banner
     main_option
+    read -r -p "${white} [${green}++${white}] ${greeb}Select an option : " myoption
+    case "$myoption" in
+        01|1) 
+            auto_attack;;
+        02|2)
+            custom_attack;; 
+        03|3) 
+            extract_zip;; 
+        04|4)
+            zip_history;; 
+        05|5)
+            delete_history;; 
+        06|6) 
+            uninstall_ziplips;; 
+        07|7)
+            usage_ziplips;;
+        00|0) 
+            exit 0;; 
+        *)
+            echo -e "${white} [${red}++${white}] ${red}Invalid Option, Try Again..."
+            sleep 3
+            main;;
+    esac    
 }
+
+auto_attack()
+{
+    
+}
+
 
 main
